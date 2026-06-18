@@ -1,0 +1,17 @@
+services:
+  bichon:
+    image: rustmailer/bichon:latest
+    container_name: bichon
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15630:15630"
+    volumes:
+      - ./bichon-data:/data
+      - ./bichon-envelope:/envelope
+      - ./bichon-eml:/eml
+    user: "1000:1000"
+    environment:
+      BICHON_ROOT_DIR: /data
+      BICHON_INDEX_DIR: /envelope
+      BICHON_DATA_DIR: /eml
+      BICHON_LOG_LEVEL: info

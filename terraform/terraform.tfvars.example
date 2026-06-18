@@ -1,0 +1,46 @@
+# -----------------------------------------------------------------------------
+# Example tfvars — copy to terraform.tfvars and secrets.tfvars, fill in values
+# -----------------------------------------------------------------------------
+# Apply with: terraform apply -var-file=secrets.tfvars
+# -----------------------------------------------------------------------------
+
+# --- secrets.tfvars (git-ignored) -------------------------------------------
+# ovh_application_key    = "your-app-key"
+# ovh_application_secret = "your-app-secret"
+# ovh_consumer_key       = "your-consumer-key"
+# ssh_private_key_path   = "C:/Users/kduck/.ssh/id_rsa-bichon"
+
+# --- terraform.tfvars -------------------------------------------------------
+ovh_project_id = "e3b6f89ee278425690d66d2e8fe39103"
+
+# VPS ordering
+# Find plan codes via: GET /order/catalog/public/vps?ovhSubsidiary=CA
+# VPS-2 (12 GB RAM, 100 GB storage) — confirm plan_code from the catalog
+vps_plan_code    = ""
+vps_datacenter   = "BHS"
+vps_os           = "Ubuntu 24.04"
+vps_display_name = "bichon-email-archiver"
+vps_user         = "ubuntu"
+
+# Provisioning — set to false for first apply (VPS creation only)
+# After VPS is delivered and SSH key is added, set to true
+enable_provisioning = false
+
+# Bichon
+bichon_domain      = "bichon.kenduck.ca"
+bichon_deploy_path = "/home/ubuntu/bichon"
+
+# DNS (set bichon_dns_zone to null if managing DNS outside OVHcloud)
+bichon_dns_zone      = "kenduck.ca"
+bichon_dns_subdomain = "bichon"
+
+# Object Storage (backups)
+enable_object_storage      = true
+object_storage_region      = "BHS"
+object_storage_bucket_name = "bichon-email-backup"
+
+# Backup schedule (nightly at 2am)
+backup_cron_schedule = "0 2 * * *"
+
+# Firewall
+enable_firewall = true
